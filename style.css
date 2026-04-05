@@ -1,0 +1,151 @@
+﻿body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-image: url('cynthia.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: scroll;
+  background-size: cover;
+  color: white;
+  font-family: 'Arial', sans-serif;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#background-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                    radial-gradient(1px 1px at 90px 40px, #eee, transparent),
+                    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                    radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.center-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 90vw;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 128, 0.35);
+}
+
+.center-text span {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ff0080;
+  font-family: 'Dancing Script', cursive;
+  text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080, 0 0 40px #ff0080;
+  animation: glow 2s ease-in-out infinite alternate;
+  line-height: 1.1;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080, 0 0 40px #ff0080; }
+  100% { text-shadow: 0 0 20px #ff0080, 0 0 30px #ff0080, 0 0 40px #ff0080, 0 0 50px #ff0080; }
+}
+
+#float-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-text {
+  position: absolute;
+  font-size: 1.8rem;
+  color: #ff69b4;
+  font-family: 'Dancing Script', cursive;
+  text-shadow: 0 0 5px #ff69b4;
+  animation: float-up 3s linear infinite;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% {
+    transform: translateY(-120px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  font-size: 1.2rem;
+  color: #ff1493;
+  opacity: 0.6;
+  pointer-events: none;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 0;
+    align-items: flex-start;
+  }
+
+  .center-text {
+    padding: 0.9rem 1rem;
+  }
+
+  .center-text span {
+    font-size: 2rem;
+  }
+
+  .floating-text {
+    font-size: 1rem;
+  }
+
+  .heart {
+    font-size: 0.95rem;
+  }
+
+  #background-stars {
+    background-size: 120px 60px;
+  }
+}
